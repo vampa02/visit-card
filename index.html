@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Максим Волков (drop_hunter) — Портфолио</title>
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-mid: #1e293b;
+      --bg-deep: #020617;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #06b6d4;
+      --accent-hover: #22d3ee;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      color: var(--text);
+      line-height: 1.6;
+      position: relative;
+      background:
+        linear-gradient(160deg, var(--bg-dark) 0%, var(--bg-mid) 40%, var(--bg-deep) 100%),
+        radial-gradient(ellipse 70% 50% at 10% 10%, rgba(6, 182, 212, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 45% at 90% 85%, rgba(34, 211, 238, 0.1) 0%, transparent 50%),
+        radial-gradient(ellipse 50% 30% at 50% 50%, rgba(6, 182, 212, 0.05) 0%, transparent 60%);
+    }
+
+    .bg-neurons {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      perspective: 900px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bg-neurons-3d {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bg-neurons svg {
+      width: 120%;
+      height: 120%;
+      object-fit: cover;
+    }
+
+    .bg-neurons .node {
+      fill: url(#nodeGrad);
+      filter: url(#glow);
+      animation: neuronPulse 2.5s ease-in-out infinite;
+    }
+
+    .bg-neurons .node:nth-child(4n+1) { animation-delay: 0s; }
+    .bg-neurons .node:nth-child(4n+2) { animation-delay: 0.4s; }
+    .bg-neurons .node:nth-child(4n+3) { animation-delay: 0.8s; }
+    .bg-neurons .node:nth-child(4n+4) { animation-delay: 1.2s; }
+
+    .bg-neurons .link-base {
+      fill: none;
+      stroke: url(#linkGrad);
+      stroke-width: 0.5;
+      stroke-linecap: round;
+    }
+
+    .bg-neurons .link-flow {
+      fill: none;
+      stroke: #67e8f9;
+      stroke-width: 0.9;
+      stroke-linecap: round;
+      stroke-dasharray: 8 420;
+      animation: signalFlow 2.2s linear infinite;
+    }
+
+    .bg-neurons .link-flow:nth-child(3n+1) { animation-delay: 0s; }
+    .bg-neurons .link-flow:nth-child(3n+2) { animation-delay: 0.4s; }
+    .bg-neurons .link-flow:nth-child(3n+3) { animation-delay: 0.8s; }
+
+    @keyframes neuronPulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes signalFlow {
+      0% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -428; }
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0.5;
+      background: radial-gradient(ellipse 80% 80% at 50% 50%, transparent 25%, rgba(15, 23, 42, 0.65) 100%);
+      pointer-events: none;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(6, 182, 212, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(6, 182, 212, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    section {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: sectionIn 0.7s ease-out forwards;
+    }
+
+    section.hero { animation-delay: 0.1s; }
+    section.about { animation-delay: 0.35s; }
+    section.skills { animation-delay: 0.45s; }
+    section.contacts { animation-delay: 0.6s; }
+
+    @keyframes sectionIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-inner {
+      opacity: 0;
+      transform: translateY(16px) scale(0.98);
+      animation: heroIn 0.6s ease-out 0.2s forwards;
+    }
+
+    @keyframes heroIn {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 60vh;
+      padding-top: 2rem;
+      padding-bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 24px;
+      padding: 2.5rem 2.5rem 2.25rem;
+      max-width: 420px;
+      box-shadow: 0 4px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-photo {
+      width: 140px;
+      height: 140px;
+      flex-shrink: 0;
+      margin: 0 0 1.25rem;
+      padding: 4px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.3), 0 8px 24px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      vertical-align: middle;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.35rem, 4vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.25rem;
+      white-space: nowrap;
+      text-align: center;
+      background: linear-gradient(135deg, var(--text) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero .pseudonym {
+      font-size: 0.9rem;
+      color: var(--accent);
+      opacity: 0.9;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      margin: 0 0 0.5rem;
+      text-align: center;
+    }
+
+    .hero .tagline {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--accent);
+      font-weight: 500;
+      margin: 0 0 0.75rem;
+    }
+
+    .hero .description {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 32ch;
+      margin: 0;
+    }
+
+    /* Section frames */
+    .section-frame {
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      border-radius: 16px;
+      padding: 2rem 2.25rem;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(8px);
+    }
+
+    /* About */
+    .about .section-frame {
+      margin: 0 0.5rem;
+    }
+
+    .about h2 {
+      font-size: 1.5rem;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+
+    .about p {
+      color: var(--text-muted);
+      max-width: 65ch;
+      margin-bottom: 1rem;
+    }
+
+    .about p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Skills */
+    .skills .section-frame {
+      margin: 0 0.5rem;
+    }
+
+    .skills h2 {
+      font-size: 1.5rem;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .skill-card {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      border-radius: 14px;
+      padding: 1.5rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 28px rgba(6, 182, 212, 0.2);
+    }
+
+    .skill-card .icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+      line-height: 1;
+    }
+
+    .skill-card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* Contacts */
+    .contacts {
+      padding-bottom: 4rem;
+      text-align: center;
+    }
+
+    .contacts .section-frame {
+      margin: 0 0.5rem;
+      padding: 2.5rem 2.25rem;
+    }
+
+    .contacts h2 {
+      font-size: 1.5rem;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+
+    .contacts .email {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: color 0.25s, border-color 0.25s, background 0.25s, transform 0.2s, box-shadow 0.25s;
+    }
+
+    .contacts .email:hover {
+      color: var(--accent-hover);
+      border-color: rgba(6, 182, 212, 0.5);
+      background: rgba(6, 182, 212, 0.08);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(6, 182, 212, 0.2);
+    }
+
+    .contacts .socials {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .contacts .socials a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      color: var(--text-muted);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      border-radius: 50%;
+      transition: color 0.25s, border-color 0.25s, background 0.25s, transform 0.2s, box-shadow 0.25s;
+    }
+
+    .contacts .socials a:hover {
+      color: var(--accent-hover);
+      border-color: var(--accent);
+      background: rgba(6, 182, 212, 0.15);
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 6px 16px rgba(6, 182, 212, 0.25);
+    }
+
+    .contacts .socials svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 2rem 1.25rem;
+      }
+
+      .hero {
+        min-height: 50vh;
+        padding-top: 1.5rem;
+        padding-bottom: 1.5rem;
+      }
+
+      .hero-inner {
+        padding: 2rem 1.75rem;
+        margin: 0 0.75rem;
+        border-radius: 20px;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+
+      .skill-card {
+        padding: 1.25rem;
+      }
+
+      @media (max-width: 480px) {
+        .skills-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .about h2,
+      .skills h2,
+      .contacts h2 {
+        font-size: 1.25rem;
+      }
+
+      .contacts .socials a {
+        width: 48px;
+        height: 48px;
+      }
+
+      .contacts .socials svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .section-frame {
+        padding: 1.5rem 1.25rem;
+        margin: 0 0.25rem;
+      }
+
+      .contacts .section-frame {
+        padding: 2rem 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-neurons" aria-hidden="true">
+    <div class="bg-neurons-3d">
+    <svg id="neuron-svg" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="nodeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#06b6d4" />
+          <stop offset="100%" style="stop-color:#22d3ee" />
+        </linearGradient>
+        <linearGradient id="linkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#06b6d4;stop-opacity:0.85" />
+          <stop offset="50%" style="stop-color:#67e8f9;stop-opacity:0.7" />
+          <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:0.85" />
+        </linearGradient>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="0.8" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+      <g id="neuron-layer"></g>
+    </svg>
+    </div>
+  </div>
+  <script>
+  (function() {
+    var svg = document.getElementById("neuron-svg");
+    var layer = document.getElementById("neuron-layer");
+    var viewW = 200, viewH = 120, cx = 100, cy = 60;
+    var scale = 52, depth = 2.4;
+    var angleX = 0, angleY = 0, angleZ = 0;
+    var speedX = 0.0072, speedY = 0.0108, speedZ = 0.0045;
+
+    function r3(x,y,z) {
+      var cx = Math.cos(angleX), sx = Math.sin(angleX);
+      var cy = Math.cos(angleY), sy = Math.sin(angleY);
+      var cz = Math.cos(angleZ), sz = Math.sin(angleZ);
+      var y1 = y*cx - z*sx, z1 = y*sx + z*cx;
+      var x2 = x*cy + z1*sy, z2 = -x*sy + z1*cy;
+      var x3 = x2*cz - y1*sz, y3 = x2*sz + y1*cz;
+      return { x: x3, y: y3, z: z2 };
+    }
+
+    function project(p) {
+      var k = depth / (p.z + depth);
+      return { x: cx + scale * p.x * k, y: cy + scale * p.y * k, z: p.z };
+    }
+
+    function dist(a, b) {
+      return Math.sqrt((a.x-b.x)**2 + (a.y-b.y)**2 + (a.z-b.z)**2);
+    }
+
+    var nodes3d = [];
+    var r = 1, t = Math.PI/4;
+    [[1,1,1],[1,1,-1],[1,-1,1],[1,-1,-1],[-1,1,1],[-1,1,-1],[-1,-1,1],[-1,-1,-1]].forEach(function(v) {
+      var n = Math.sqrt(3);
+      nodes3d.push({ x: v[0]/n, y: v[1]/n, z: v[2]/n });
+    });
+    [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].forEach(function(v) {
+      nodes3d.push({ x: v[0], y: v[1], z: v[2] });
+    });
+    [0.5,0.6,0.4].forEach(function(rad, i) {
+      var phi = 0.6 + i*0.5, th = 1.2 + i*0.8;
+      nodes3d.push({
+        x: rad*Math.sin(phi)*Math.cos(th),
+        y: rad*Math.sin(phi)*Math.sin(th),
+        z: rad*Math.cos(phi)
+      });
+    });
+    var maxD = 0.95;
+    var edges = [];
+    for (var i = 0; i < nodes3d.length; i++)
+      for (var j = i+1; j < nodes3d.length; j++)
+        if (dist(nodes3d[i], nodes3d[j]) < maxD) edges.push([i,j]);
+
+    var linksBase = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    linksBase.setAttribute("class", "links-base");
+    var linksFlow = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    linksFlow.setAttribute("class", "links-flow");
+    edges.forEach(function(e, i) {
+      var l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      l.setAttribute("class", "link-base");
+      linksBase.appendChild(l);
+      var lf = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      lf.setAttribute("class", "link-flow");
+      if (i % 3 === 0) lf.style.animationDelay = "0s";
+      else if (i % 3 === 1) lf.style.animationDelay = "0.4s";
+      else lf.style.animationDelay = "0.8s";
+      linksFlow.appendChild(lf);
+    });
+    var nodesG = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    nodesG.setAttribute("class", "nodes");
+    nodes3d.forEach(function(_, i) {
+      var c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      c.setAttribute("class", "node");
+      c.setAttribute("r", i < 14 ? "2.4" : "1.8");
+      nodesG.appendChild(c);
+    });
+    layer.appendChild(linksBase);
+    layer.appendChild(linksFlow);
+    layer.appendChild(nodesG);
+
+    function tick() {
+      angleX += speedX; angleY += speedY; angleZ += speedZ;
+      var proj = nodes3d.map(function(p) { return project(r3(p.x,p.y,p.z)); });
+      proj.forEach(function(p, i) {
+        var circle = nodesG.querySelectorAll("circle")[i];
+        if (circle) {
+          circle.setAttribute("cx", p.x);
+          circle.setAttribute("cy", p.y);
+          circle.style.opacity = 0.5 + 0.5 * (p.z + 1) / 2;
+        }
+      });
+      var lineBase = linksBase.querySelectorAll("line");
+      var lineFlow = linksFlow.querySelectorAll("line");
+      edges.forEach(function(e, i) {
+        var a = proj[e[0]], b = proj[e[1]];
+        if (lineBase[i]) {
+          lineBase[i].setAttribute("x1", a.x); lineBase[i].setAttribute("y1", a.y);
+          lineBase[i].setAttribute("x2", b.x); lineBase[i].setAttribute("y2", b.y);
+        }
+        if (lineFlow[i]) {
+          lineFlow[i].setAttribute("x1", a.x); lineFlow[i].setAttribute("y1", a.y);
+          lineFlow[i].setAttribute("x2", b.x); lineFlow[i].setAttribute("y2", b.y);
+        }
+      });
+      requestAnimationFrame(tick);
+    }
+    tick();
+  })();
+  </script>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=280&h=280&fit=crop" alt="Фото" width="140" height="140">
+      </div>
+      <h1>Максим Волков</h1>
+      <p class="pseudonym">drop_hunter</p>
+      <p class="tagline">Crypto & DeFi</p>
+      <p class="description">Дропы, спекуляции и ранние проекты. Изучаю рынок и тестирую стратегии.</p>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="section-frame">
+    <h2>О себе</h2>
+    <p>
+      Занимаюсь криптой с 2021 года: начинал с дропов и тестнетов, потом перешёл к спекуляциям на споте и фьючах. Участвовал в аирдропах Arbitrum, Starknet, Celestia, получал аллокации в ранних листингах. Считаю, что дропы — один из самых низкорисковых способов познакомиться с экосистемами и набрать первый опыт.
+    </p>
+    <p>
+      Спекулирую в основном на альткоинах и мемах: строю уровни, смотрю объём и стараюсь не держать позиции через сильные новости. Пробовал ботов для арбитража и снэйпов, но основную прибыль дают ручные входы и дисциплина в управлении риском.
+    </p>
+    <p>
+      Слежу за DeFi, L2 и новыми чейнам: интересно находить проекты до хайпа и оценивать токеномику. В планах — углубиться в ончейн-аналитику и автоматизацию стратегий.
+    </p>
+    </div>
+  </section>
+
+  <section class="skills">
+    <div class="section-frame">
+      <h2>Мои навыки</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="icon">📊</div>
+          <h3>Трейдинг</h3>
+          <p>Спот и фьючерсы, уровни и объём. Управление риском и дисциплина входов.</p>
+        </div>
+        <div class="skill-card">
+          <div class="icon">🎁</div>
+          <h3>Дропы и тестнеты</h3>
+          <p>Участие в аирдропах и ранних листингах. Arbitrum, Starknet, Celestia и др.</p>
+        </div>
+        <div class="skill-card">
+          <div class="icon">🔗</div>
+          <h3>DeFi и L2</h3>
+          <p>Токеномика, новые чейны и протоколы. Оценка проектов до хайпа.</p>
+        </div>
+        <div class="skill-card">
+          <div class="icon">📈</div>
+          <h3>Ончейн-аналитика</h3>
+          <p>Чтение графика, объём, флоу. Поиск сигналов и аномалий.</p>
+        </div>
+        <div class="skill-card">
+          <div class="icon">⚡</div>
+          <h3>Снэйпы и боты</h3>
+          <p>Опыт с ботами для арбитража и ранних входов. Ручные снэйпы.</p>
+        </div>
+        <div class="skill-card">
+          <div class="icon">🎯</div>
+          <h3>Стратегии</h3>
+          <p>Тестирование идей, фиксация прибыли. Планы по автоматизации.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contacts">
+    <div class="section-frame">
+    <h2>Контакты</h2>
+    <a class="email" href="mailto:hello@example.com">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      hello@example.com
+    </a>
+    <div class="socials">
+      <a href="https://github.com/yourusername" aria-label="GitHub" target="_blank" rel="noopener">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.545 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+      </a>
+      <a href="https://x.com/yourusername" aria-label="X (Twitter)" target="_blank" rel="noopener">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a href="https://t.me/yourusername" aria-label="Telegram" target="_blank" rel="noopener">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      </a>
+    </div>
+    </div>
+  </section>
+</body>
+</html>

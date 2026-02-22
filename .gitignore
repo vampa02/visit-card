@@ -1,0 +1,6 @@
+# В репозиторий только файлы сайта-визитки — всё остальное игнорируем
+*
+!.gitignore
+!README.md
+!index.html
+!background-crypto.png
